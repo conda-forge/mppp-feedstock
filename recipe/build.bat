@@ -9,7 +9,6 @@ cmake ^
     -DMPPP_WITH_MPC=yes ^
     -DMPPP_WITH_FLINT=yes ^
     -DMPPP_WITH_BOOST_S11N=ON ^
-    -DBoost_NO_BOOST_CMAKE=ON ^
     -DMPPP_BUILD_TESTS=yes ^
     -DMPPP_ENABLE_IPO=yes ^
     -DMPPP_WITH_FMT=ON ^

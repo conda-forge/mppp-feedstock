@@ -1,0 +1,53 @@
+schema_version: 1
+
+context:
+  version: "3.0.0"
+
+package:
+  name: mppp
+  version: ${{ version }}
+
+source:
+  url: https://github.com/bluescarni/mppp/archive/v${{ version }}.tar.gz
+  sha256: 19912e35e468b48594e3665b244e9b2f30af82ff5d60dc013ad2001e7de12df4
+
+build:
+  number: 1
+
+requirements:
+  build:
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
+    - ${{ compiler('cxx') }}
+    - cmake
+    - if: unix
+      then: make
+  host:
+    - gmp
+    - libflint
+    - mpfr
+    - mpc
+    - fmt
+    - libboost-devel
+    - if: win
+      then: winpthreads-devel
+  run:
+  run_exports:
+    - ${{ pin_subpackage('mppp', upper_bound='x.x') }}
+
+tests:
+  - script:
+      - if: unix
+        then: test -f $PREFIX/include/mp++/mp++.hpp
+      - if: win
+        then: if not exist %PREFIX%\\Library\\include\\mp++\\mp++.hpp exit 1
+
+about:
+  license: MPL-2.0
+  license_file: COPYING
+  summary: A modern C++ library for multiprecision arithmetic
+  homepage: https://bluescarni.github.io/mppp/
+
+extra:
+  recipe-maintainers:
+    - bluescarni

@@ -22,7 +22,5 @@ libflint:
 - '3.6'
 mpfr:
 - '4'
-mppp:
-- '2.0'
 target_platform:
 - win-64
